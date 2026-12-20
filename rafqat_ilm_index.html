@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>رفقة علم | الرسم الهندسي</title>
+<style>
+:root{--navy:#10243a;--navy2:#193650;--gold:#d8b978;--paper:#f5f3ee;--ink:#1d2935;--muted:#657383;--line:#e4e0d6;--white:#fff;--green:#2e765d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.splash{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 30%,#294766,var(--navy) 65%);color:#fff;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .6s,visibility .6s}
+.splash.hide{opacity:0;visibility:hidden}.splash-inner{max-width:520px}.seal{width:100px;height:100px;border:2px solid var(--gold);border-radius:28px;display:grid;place-items:center;margin:0 auto 22px;color:var(--gold);font-size:42px;transform:rotate(45deg)}.seal span{transform:rotate(-45deg)}.splash h1{color:var(--gold);font-size:clamp(30px,7vw,48px);margin:0}.splash p{color:#e5eaf0;margin:12px 0}.splash .salawat{margin-top:28px;padding:13px 18px;border:1px solid #9c8556;border-radius:14px;color:#f4dfae;background:#ffffff0b}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:18px max(18px,calc((100% - 1100px)/2));border-bottom:3px solid var(--gold)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:24px}.brand h1{font-size:22px;margin:0;color:#f0d9a6}.brand small{display:block;color:#c7d1dc;font-size:12px}.salawat-top{color:#f0d9a6;font-size:14px}
+main{max-width:1100px;margin:24px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#fff,#f0ece1);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}.hero h2{margin:0 0 8px;color:var(--navy);font-size:25px}.hero p{margin:0;color:#536171}.hero-art{min-height:145px;border-radius:17px;background:linear-gradient(135deg,#142b43,#244a63);display:grid;place-items:center;position:relative;overflow:hidden;color:var(--gold);font-size:54px}.hero-art:before,.hero-art:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #d8b97855;transform:rotate(45deg)}.hero-art:after{width:120px;height:120px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 8px 25px #172b3c08}.panel h3{margin:0 0 5px;color:var(--navy);font-size:20px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}.primary{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:11px 17px;font-weight:bold}.primary:hover{background:#244765}.secondary{background:#f4f0e6;color:var(--navy);border:1px solid #e1d5b8;border-radius:12px;padding:10px 14px;font-weight:bold}.danger{background:#fff0ed;color:#8d3a2b;border:1px solid #f0d0c8;border-radius:10px;padding:9px 12px}
+textarea,input[type=file]{width:100%;border:1px solid #d9dfe5;border-radius:12px;padding:12px;background:#fbfcfd;color:var(--ink)}textarea{min-height:100px;resize:vertical}.filebox{border:1px dashed #b8c2cb;border-radius:14px;padding:15px;background:#fafbfd;margin-bottom:12px}.preview{width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#eef1f4;margin-top:12px;display:none}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.status{font-size:13px;color:var(--muted);margin-top:10px;min-height:22px}.result{background:#f7f8fa;border:1px solid #e4e8ec;border-radius:13px;padding:13px;margin-top:14px;white-space:pre-wrap;min-height:65px}.steps{padding-right:20px}.steps li{margin:9px 0}.canvas-wrap{background:#f8f9fa;border:1px solid #e0e4e8;border-radius:14px;padding:8px;margin-top:12px}canvas{width:100%;height:auto;display:block;background:#fff;border-radius:9px}
+.adhkar-tabs{display:flex;gap:8px;margin:12px 0}.adhkar-tabs button.active{background:var(--navy);color:#fff}.dhikr{border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0;background:#fff}.dhikr p{margin:0 0 8px}.count{color:var(--green);font-weight:bold;font-size:13px}
+.message{background:#f5f0e4;border-right:4px solid var(--gold);padding:16px;border-radius:12px;color:#344454}.message strong{color:var(--navy)}footer{text-align:center;color:#718091;font-size:12px;padding:26px 10px 34px}
+@media(max-width:720px){.hero,.grid{grid-template-columns:1fr}.hero-art{min-height:110px}.salawat-top{display:none}.top{align-items:flex-start}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="splash" id="splash">
+ <div class="splash-inner">
+  <div class="seal"><span>✦</span></div>
+  <h1>رِفقة علم</h1>
+  <p>مساحة للتعلّم والإتقان والتعاون</p>
+  <div class="salawat">اللهم صلِّ وسلم وبارك على سيدنا محمد ﷺ</div>
+  <p style="font-size:12px;margin-top:22px">اضغط للمتابعة</p>
+  <button class="secondary" id="enterBtn">ابدأ</button>
+ </div>
+</div>
+<header><div class="top">
+ <div class="brand"><div class="brand-mark">✧</div><div><h1>رِفقة علم</h1><small>الرسم الهندسي • تعلّم بتواضع وأتقن بإخلاص</small></div></div>
+ <div class="salawat-top">اللهم صلِّ وسلم على نبينا محمد ﷺ</div>
+</div></header>
+<main>
+<section class="hero">
+ <div><h2>العلم أمانة، والتواضع زينة</h2><p>نتعلّم لننتفع وننفع غيرنا. لا تجعلوا الألقاب أكبر من قلوبكم؛ فكلنا عابرون، ولا يبقى إلا العمل الصالح والأثر الطيب.</p></div>
+ <div class="hero-art" aria-label="رمز هندسي">⌖</div>
+</section>
+<div class="grid">
+<section class="panel" id="drawing">
+ <h3>ابدأ الرسم</h3><p class="sub">ارفع صورة الرسم واكتب المطلوب بحرية، من غير الحاجة لاختيار نوع الرسم.</p>
+ <div class="filebox"><label for="drawingImage"><strong>صورة الرسم الهندسي</strong></label><input id="drawingImage" type="file" accept="image/*" capture="environment"><img id="preview" class="preview" alt="معاينة الصورة المختارة"></div>
+ <label for="instruction"><strong>اكتب المطلوب</strong></label>
+ <textarea id="instruction" placeholder="مثال: استخرج المساقط الثلاثة، أو حوّل المساقط إلى Isometric، أو أكمل الجزء الناقص..."></textarea>
+ <div class="actions"><button class="primary" id="solveBtn">حلّل الصورة ونفّذ المطلوب</button><button class="secondary" id="clearBtn">مسح</button></div>
+ <div class="status" id="solveStatus" role="status"></div>
+ <div class="result" id="answer">ستظهر هنا نتيجة التحليل وخطوات الإنشاء.</div>
+ <div class="canvas-wrap"><strong>مساحة عرض الرسم</strong><canvas id="drawingCanvas" width="1200" height="700"></canvas></div>
+ <div class="actions"><button class="secondary" id="videoBtn">تصدير فيديو الخطوات</button><a id="videoDownload" hidden download="rafqat-ilm-steps.webm">تنزيل الفيديو</a></div>
+ <video id="videoPreview" controls style="width:100%;display:none;margin-top:12px;border-radius:12px"></video>
+ <p class="sub">تصدير الفيديو يعتمد على الخطوات والرسم اللذين يرجعهما الخادم. الصيغة الحالية WebM.</p>
+</section>
+<section class="panel">
+ <h3>أذكار الصباح والمساء</h3><p class="sub">اجعل للذكر نصيبًا من يومك.</p>
+ <div class="adhkar-tabs"><button class="secondary active" data-kind="morning">أذكار الصباح</button><button class="secondary" data-kind="evening">أذكار المساء</button></div>
+ <div id="adhkarList"></div>
+ <p class="sub">هذه مجموعة مختصرة للتذكير، ويمكن إضافة بقية الأذكار المعتمدة لاحقًا.</p>
+</section>
+<section class="panel" style="grid-column:1/-1">
+ <h3>كلمة طيبة لكل طالب علم</h3>
+ <div class="message">إلى كل طالب علم: لا تيأس من صعوبة الطريق؛ فكل خطوة تتعلمها تقرّبك من هدفك. اجعل الإتقان شعارك، والجد والاجتهاد طريقك، واستعن بالله دائمًا. لا تتعالَ بعلمك على أحد، ولا تنشغل بالألقاب؛ فكلنا راحلون، وأجمل ما نتركه علم نافع وأثر طيب. <strong>ولا تنسوا الدعاء لمن كانت هذه الفكرة سببًا في جمعنا عليها.</strong> نسأل الله لكم التوفيق والسداد والقبول.</div>
+</section>
+</div>
+</main>
+<footer>رِفقة علم — نتعاون على العلم، ونتواصى بالتواضع والخير.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let latestAnswer=null, selectedImage=null;
+$('enterBtn').addEventListener('click',()=>$('splash').classList.add('hide'));
+$('splash').addEventListener('click',e=>{if(e.target===$('splash'))$('splash').classList.add('hide')});
+$('drawingImage').addEventListener('change',e=>{
+ const f=e.target.files&&e.target.files[0]; selectedImage=f||null;
+ if(!f){$('preview').style.display='none';return}
+ const url=URL.createObjectURL(f);$('preview').src=url;$('preview').style.display='block';
+});
+$('clearBtn').addEventListener('click',()=>{
+ $('drawingImage').value='';selectedImage=null;$('preview').style.display='none';
+ $('instruction').value='';$('answer').textContent='ستظهر هنا نتيجة التحليل وخطوات الإنشاء.';
+ $('solveStatus').textContent='';latestAnswer=null;drawPlaceholder();
+});
+function drawPlaceholder(){
+ const c=$('drawingCanvas'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+ x.strokeStyle='#d9dfe5';x.lineWidth=2;
+ for(let i=0;i<c.width;i+=50){x.beginPath();x.moveTo(i,0);x.lineTo(i,c.height);x.stroke()}
+ for(let j=0;j<c.height;j+=50){x.beginPath();x.moveTo(0,j);x.lineTo(c.width,j);x.stroke()}
+ x.fillStyle='#6b7785';x.font='28px Tahoma';x.textAlign='center';x.fillText('ستظهر خطوات الرسم هنا بعد ربط محرك الرسم الهندسي',c.width/2,c.height/2);
+}
+drawPlaceholder();
+$('solveBtn').addEventListener('click',solve);
+async function solve(){
+ const instruction=$('instruction').value.trim();
+ if(!selectedImage){$('solveStatus').textContent='من فضلك اختر صورة الرسم أولًا.';return}
+ if(!instruction){$('solveStatus').textContent='اكتب المطلوب من الصورة أولًا.';return}
+ $('solveBtn').disabled=true;$('solveStatus').textContent='جارٍ إرسال الصورة للتحليل...';
+ const data=new FormData();data.append('image',selectedImage);data.append('instruction',instruction);
+ try{
+  const response=await fetch('/api/solve',{method:'POST',body:data});
+  if(!response.ok)throw new Error('الخادم أعاد حالة '+response.status);
+  const answer=await response.json();latestAnswer=answer;
+  $('answer').textContent=answer.explanation||answer.result||'تم استلام النتيجة.';
+  if(Array.isArray(answer.steps)&&answer.steps.length){
+   const ol=document.createElement('ol');ol.className='steps';
+   answer.steps.forEach((s,i)=>{const li=document.createElement('li');li.textContent=(s.title||('الخطوة '+(i+1)))+' — '+(s.explanation||'');ol.appendChild(li)});
+   $('answer').appendChild(document.createElement('hr'));$('answer').appendChild(ol);
+  }
+  if(answer.drawing&&typeof answer.drawing==='object')renderDrawing(answer.drawing);
+  $('solveStatus').textContent='اكتمل التحليل.';
+ }catch(err){
+  $('solveStatus').textContent='تعذّر الاتصال بمحرك الذكاء الاصطناعي. تأكد من تشغيل الخادم وربط /api/solve. التفاصيل: '+err.message;
+  $('answer').textContent='الواجهة جاهزة، لكن تحليل الصور يحتاج إلى Backend متصل بخدمة ذكاء اصطناعي ومحرك رسم هندسي. لا تضع مفتاح API داخل هذا الملف.';
+ }finally{$('solveBtn').disabled=false}
+}
+function renderDrawing(d){
+ // عقد مبسّط: drawing.lines = [{x1,y1,x2,y2}] بإحداثيات من 0 إلى 1.
+ const c=$('drawingCanvas'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
+ ctx.strokeStyle='#172f48';ctx.lineWidth=3;
+ (d.lines||[]).forEach(l=>{ctx.beginPath();ctx.moveTo(l.x1*c.width,l.y1*c.height);ctx.lineTo(l.x2*c.width,l.y2*c.height);ctx.stroke()});
+}
+$('videoBtn').addEventListener('click',exportDrawingVideo);
+async function exportDrawingVideo(){
+ if(!latestAnswer||!Array.isArray(latestAnswer.steps)||!latestAnswer.steps.length){$('solveStatus').textContent='حلّل رسمًا أولًا حتى تتوفر خطوات لتصديرها.';return}
+ const canvas=$('drawingCanvas');
+ if(!canvas.captureStream||!window.MediaRecorder){$('solveStatus').textContent='تسجيل الفيديو غير مدعوم في هذا المتصفح.';return}
+ const stream=canvas.captureStream(30),chunks=[];let recorder;
+ try{
+  recorder=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm'});
+ }catch(e){$('solveStatus').textContent='تعذّر بدء تسجيل الفيديو.';return}
+ recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ recorder.onstop=()=>{
+  const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob);
+  $('videoPreview').src=url;$('videoPreview').style.display='block';$('videoDownload').href=url;$('videoDownload').hidden=false;$('videoDownload').textContent='تنزيل فيديو الخطوات';
+  stream.getTracks().forEach(t=>t.stop());$('solveStatus').textContent='تم تجهيز الفيديو.';
+ };
+ recorder.start();
+ const ctx=canvas.getContext('2d'),steps=latestAnswer.steps;
+ for(let i=0;i<steps.length;i++){
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#172f48';ctx.font='bold 38px Tahoma';ctx.textAlign='right';ctx.fillText(steps[i].title||('الخطوة '+(i+1)),canvas.width-50,90);
+  ctx.font='28px Tahoma';wrapText(ctx,steps[i].explanation||'',canvas.width-90,155,canvas.width-100,48);
+  await new Promise(r=>setTimeout(r,2600));
+ }
+ recorder.stop();
+}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){
+ const words=String(text).split(/\s+/);let line='';
+ for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=word;y+=lineHeight}else line=test}
+ if(line)ctx.fillText(line,x,y);
+}
+const adhkar={
+ morning:[
+  ['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','مرة واحدة'],
+  ['اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.','مرة واحدة'],
+  ['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.','ثلاث مرات'],
+  ['سبحان الله وبحمده.','مائة مرة']
+ ],
+ evening:[
+  ['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','مرة واحدة'],
+  ['اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.','مرة واحدة'],
+  ['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.','ثلاث مرات'],
+  ['سبحان الله وبحمده.','مائة مرة']
+ ]
+};
+function showAdhkar(kind){
+ $('adhkarList').replaceChildren();
+ adhkar[kind].forEach(([txt,count])=>{const div=document.createElement('div');div.className='dhikr';const p=document.createElement('p');p.textContent=txt;const small=document.createElement('span');small.className='count';small.textContent=count;div.append(p,small);$('adhkarList').append(div)});
+ document.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('active',b.dataset.kind===kind));
+}
+document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>showAdhkar(b.dataset.kind)));
+showAdhkar('morning');
+</script>
+</body>
+</html>
